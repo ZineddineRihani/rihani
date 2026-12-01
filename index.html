@@ -15,6 +15,26 @@
   <meta property="og:description" content="All my profiles and ways to connect in one place.">
   <meta property="og:image" content="https://raw.githubusercontent.com/ZineddineRihani/rihani/main/profile.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23090805'/%3E%3Cpath d='M12 44L17 20l11 10 4-14 4 14 11-10-5 24H12zm0 4h40v5H12v-5z' fill='%23e6b94f'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "Zed's Infos | ZINEDDINE",
+    "description": "Official link hub and profile of Zineddine Rihani.",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Zineddine Rihani",
+      "alternateName": "ZINEDDINE",
+      "image": "https://raw.githubusercontent.com/ZineddineRihani/rihani/main/profile.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Batna",
+        "addressCountry": "DZ"
+      }
+    }
+  }
+  </script>
   <style>
   :root {
     --bg:#090805;
@@ -31,14 +51,14 @@
 
   body.light {
     --bg:#f6f0df;
-    --surface:rgba(255,251,238,.67);
-    --card:rgba(255,248,226,.57);
-    --text:#261c0b;
-    --muted:#82734f;
-    --border:rgba(153,111,34,.22);
-    --accent:#a8751d;
-    --blue:#b8862b;
-    --shadow:0 15px 40px rgba(90,65,20,.09);
+    --surface:rgba(255,251,238,.82);
+    --card:rgba(255,248,226,.72);
+    --text:#221808;
+    --muted:#6e5e3b;
+    --border:rgba(153,111,34,.28);
+    --accent:#9c6912;
+    --blue:#a8751d;
+    --shadow:0 15px 40px rgba(90,65,20,.11);
   }
 
   * {box-sizing:border-box}
@@ -127,7 +147,53 @@
   .container {
     width:min(100% - 32px,760px);
     margin:auto;
-    padding:22px 0 30px;
+    padding:18px 0 30px;
+  }
+
+  /* ANNOUNCEMENT BAR */
+  .announcement-bar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:11px 14px;
+    margin-bottom:14px;
+    border:1px solid rgba(230,185,79,.38);
+    border-radius:16px;
+    background:
+      linear-gradient(135deg, rgba(230,185,79,.16), rgba(168,117,29,.08)),
+      var(--surface);
+    backdrop-filter:blur(var(--glass-blur));
+    -webkit-backdrop-filter:blur(var(--glass-blur));
+    box-shadow:var(--shadow);
+    font-size:11px;
+    font-weight:800;
+    line-height:1.6;
+    animation:fadeDown .6s ease both;
+  }
+
+  .announcement-bar.hidden {
+    display:none;
+  }
+
+  .announcement-close {
+    flex-shrink:0;
+    width:26px;
+    height:26px;
+    border-radius:9px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    font-size:12px;
+    transition:.2s;
+  }
+
+  .announcement-close:hover {
+    border-color:var(--accent);
+    color:var(--accent);
   }
 
   /* NAVIGATION */
@@ -255,7 +321,7 @@
   /* PROFILE */
   header {
     text-align:center;
-    padding:48px 12px 28px;
+    padding:42px 12px 26px;
     animation:fadeUp .8s ease .1s both;
   }
 
@@ -581,6 +647,11 @@
     overflow:hidden;
   }
 
+  body.light .link-card {
+    border-color:rgba(153,111,34,.28);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 10px 26px rgba(90,65,20,.08);
+  }
+
   .link-card::before {
     content:"";
     position:absolute;
@@ -722,6 +793,24 @@
     font-size:12px;
     line-height:1.7;
     margin:0 0 14px;
+  }
+
+  .modal-alert {
+    display:none;
+    margin:0 0 14px;
+    padding:11px 13px;
+    border-radius:14px;
+    border:1px solid rgba(230,185,79,.45);
+    background:rgba(230,185,79,.13);
+    color:var(--text);
+    font-size:11px;
+    font-weight:800;
+    line-height:1.65;
+    text-align:start;
+  }
+
+  .modal-alert.show {
+    display:block;
   }
 
   .sub-accounts-list {
@@ -894,7 +983,7 @@
     .brand {font-size:12px}
     .control {padding:8px 9px; font-size:10px}
     .dropdown-menu {width:145px}
-    header {padding-top:38px}
+    header {padding-top:34px}
     .links {gap:9px}
     .links .link-card:last-child:nth-child(odd) {width:100%}
     .link-card {min-height:80px; border-radius:15px}
@@ -917,6 +1006,11 @@
   </div>
 
   <div class="container">
+    <div class="announcement-bar" id="announcementBar" role="region" aria-label="Announcement">
+      <span id="announcementText"></span>
+      <button class="announcement-close" id="closeAnnouncement" type="button" aria-label="Dismiss announcement">✕</button>
+    </div>
+
     <nav>
       <div class="brand">ZED'S INFOS ✦</div>
       <div class="controls">
@@ -977,6 +1071,9 @@
         </button>
         <button class="action-btn" id="qrBtn" type="button">
           ▦ <span data-translate="qr">My QR Code</span>
+        </button>
+        <button class="action-btn primary" id="vcardBtn" type="button">
+          ＋ <span data-translate="saveContact">Save Contact</span>
         </button>
       </div>
     </header>
@@ -1048,6 +1145,7 @@
     <div class="modal-box">
       <h2 id="multiModalTitle">Select Account</h2>
       <p id="multiModalDesc">Select which profile or number you want to open.</p>
+      <div class="modal-alert" id="multiModalAlert" role="alert"></div>
       <div class="sub-accounts-list" id="subAccountsList"></div>
       <div class="modal-buttons">
         <button class="action-btn" id="closeMultiModal" type="button">✕ Close</button>
@@ -1063,6 +1161,13 @@
 
   const profile = {
     name:"ZINEDDINE",
+    fullName:"Zineddine Rihani",
+    announcement:{
+      ar:"⚠️ تنبيه: يوجد عطل حالياً في حسابات الإنستغرام، يرجى التواصل عبر المنصات الأخرى.",
+      en:"⚠️ Notice: There is currently an issue with the Instagram accounts. Please reach out via the other platforms.",
+      es:"⚠️ Aviso: Actualmente hay un problema con las cuentas de Instagram; por favor contáctanos por otras plataformas.",
+      fr:"⚠️ Avis : Un problème affecte actuellement les comptes Instagram ; veuillez passer par les autres plateformes."
+    },
     bio:{
       en:"WELCOME",
       ar:"WELCOME",
@@ -1177,19 +1282,24 @@
           {
             name:"Instagram",
             handle:{
-              en:"4 accounts · Choose one",
-              ar:"4 حسابات · اختر واحداً",
-              es:"4 cuentas · Elige una",
-              fr:"4 comptes · Choisissez"
+              en:"3 accounts · Choose one",
+              ar:"3 حسابات · اختر واحداً",
+              es:"3 cuentas · Elige una",
+              fr:"3 comptes · Choisissez"
             },
             isMulti: true,
+            alert:{
+              ar:"⚠️ تنبيه: يوجد عطل حالياً في حسابات الإنستغرام، يرجى التواصل عبر المنصات الأخرى.",
+              en:"⚠️ Notice: There is currently an issue with the Instagram accounts. Please reach out via the other platforms.",
+              es:"⚠️ Aviso: Actualmente hay un problema con las cuentas de Instagram; por favor contáctanos por otras plataformas.",
+              fr:"⚠️ Avis : Un problème affecte actuellement les comptes Instagram ; veuillez passer par les autres plateformes."
+            },
             icon:"instagram",
             color:"#E4405F",
             accounts:[
-              { name:"Instagram 01", handle:"@vexoneer", url:"https://www.instagram.com/vexoneer?vrfl=MWlyZWpnM3Q4bzIxZw==" },
-              { name:"Instagram 02", handle:"@vexoneex", url:"https://www.instagram.com/vexoneex" },
-              { name:"Instagram 03", handle:"@vexoneen", url:"https://www.instagram.com/vexoneen?dmpr=anZlamdka3NqNjJy" },
-              { name:"Instagram 04", handle:"@vexoneeo", url:"https://www.instagram.com/vexoneeo?knvt=MXdpaGx1cHMweHBpdA==" }
+              { name:"Instagram 01", handle:"@vexoneex", url:"https://www.instagram.com/vexoneex" },
+              { name:"Instagram 02", handle:"@vexoneen", url:"https://www.instagram.com/vexoneen?dmpr=anZlamdka3NqNjJy" },
+              { name:"Instagram 03", handle:"@vexoneeo", url:"https://www.instagram.com/vexoneeo?knvt=MXdpaGx1cHMweHBpdA==" }
             ]
           },
           {
@@ -1255,6 +1365,50 @@
               { name:"WhatsApp 02", handle:"+213 780 55 11 14", url:"https://wa.me/qr/6ZHLW36EG325M1" },
               { name:"WhatsApp 03", handle:"+213 664 90 81 92", url:"https://wa.me/qr/M6FF2IZ6UDFGM1" }
             ]
+          }
+        ]
+      },
+      {
+        title:{
+          en:"PROJECTS & WORK",
+          ar:"المشاريع والأعمال",
+          es:"PROYECTOS Y TRABAJO",
+          fr:"PROJETS ET TRAVAUX"
+        },
+        links:[
+          {
+            name:{
+              en:"Zed's Infos Hub",
+              ar:"منصة Zed's Infos",
+              es:"Portal Zed's Infos",
+              fr:"Portail Zed's Infos"
+            },
+            handle:{
+              en:"Web & UI Engineering",
+              ar:"تطوير وتصميم الويب",
+              es:"Desarrollo y diseño Web",
+              fr:"Développement & UI Web"
+            },
+            url:"https://zineddinerihani.github.io/rihani/",
+            icon:"code",
+            color:"#E6B94F"
+          },
+          {
+            name:{
+              en:"App & Modding Craft",
+              ar:"برمجة وتعديل التطبيقات",
+              es:"Apps y modificación",
+              fr:"Apps et modification"
+            },
+            handle:{
+              en:"Custom builds & tweaks",
+              ar:"تعديلات وحلول تقنية",
+              es:"Ajustes y soluciones",
+              fr:"Ajustements et solutions"
+            },
+            url:"#aboutMe",
+            icon:"more",
+            color:"#D6A642"
           }
         ]
       },
@@ -1330,43 +1484,43 @@
   const translations = {
     en:{
       language:"English",themeDark:"Dark",themeLight:"Light",
-      share:"Share Website",qr:"My QR Code",
+      share:"Share Website",qr:"My QR Code",saveContact:"Save Contact",
       aboutMe:"ABOUT ME",
       footer:"MADE WITH PRECISION",qrTitle:"My Website QR",
       qrDescription:"Scan this code to visit my website.",
       multiDesc:"Select which option you want to open.",
       download:"↓ Download QR",close:"✕ Close",
-      copied:"Copied!"
+      contactSaved:"Contact downloaded!"
     },
     ar:{
       language:"العربية",themeDark:"داكن",themeLight:"فاتح",
-      share:"مشاركة الموقع",qr:"رمز QR الخاص بي",
+      share:"مشاركة الموقع",qr:"رمز QR الخاص بي",saveContact:"حفظ جهة الاتصال",
       aboutMe:"نبذة عني",
       footer:"صُنع بإتقان",qrTitle:"رمز QR لموقعي",
       qrDescription:"امسح الرمز لزيارة موقعي.",
       multiDesc:"اختر الحساب أو الخيار الذي تريد فتحه:",
       download:"تحميل QR",close:"إغلاق",
-      copied:"تم النسخ!"
+      contactSaved:"تم تحميل جهة الاتصال!"
     },
     es:{
       language:"Español",themeDark:"Oscuro",themeLight:"Claro",
-      share:"Compartir sitio",qr:"Mi código QR",
+      share:"Compartir sitio",qr:"Mi código QR",saveContact:"Guardar contacto",
       aboutMe:"SOBRE MÍ",
       footer:"HECHO CON PRECISIÓN",qrTitle:"QR de mi sitio",
       qrDescription:"Escanea este código para visitar mi sitio.",
       multiDesc:"Selecciona qué opción deseas abrir.",
       download:"↓ Descargar QR",close:"✕ Cerrar",
-      copied:"¡Copiado!"
+      contactSaved:"¡Contacto descargado!"
     },
     fr:{
       language:"Français",themeDark:"Sombre",themeLight:"Clair",
-      share:"Partager le site",qr:"Mon code QR",
+      share:"Partager le site",qr:"Mon code QR",saveContact:"Enregistrer contact",
       aboutMe:"À PROPOS DE MOI",
       footer:"FAIT AVEC PRÉCISION",qrTitle:"QR de mon site",
       qrDescription:"Scannez ce code pour visiter mon site.",
       multiDesc:"Sélectionnez l'option à ouvrir.",
       download:"↓ Télécharger QR",close:"✕ Fermer",
-      copied:"Copié !"
+      contactSaved:"Contact téléchargé !"
     }
   };
 
@@ -1377,6 +1531,7 @@
     whatsapp:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.7 9.7 0 0 0-8.4 14.5L2.3 22l5.7-1.5A9.8 9.8 0 1 0 12 2zm0 17.8c-1.5 0-2.9-.4-4.1-1.2l-.3-.2-3.4.9.9-3.3-.2-.3A8 8 0 1 1 12 19.8zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.4 0-.1-.5-1.3-.7-1.8-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.5.5.2.9.4 1.2.5.5.2 1 .2 1.3.1.4-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z" fill="currentColor"/></svg>`,
     facebook:`<span style="font-family:Arial,sans-serif;font-size:27px;font-weight:950;line-height:1">f</span>`,
     x:`<span style="font-size:23px;font-weight:900;line-height:1">𝕏</span>`,
+    code:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.7 16.6-4.6-4.6 4.6-4.6L7.3 6 1.3 12l6 6 1.4-1.4zm6.6 0 4.6-4.6-4.6-4.6L16.7 6l6 6-6 6-1.4-1.4z" fill="currentColor"/></svg>`,
     more:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor"/></svg>`,
     email:`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
     phone:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2h3.1l1.5 5-2 1.8a16 16 0 0 0 6 6l1.8-2 5 1.5v3.1c0 1.4-1.1 2.6-2.5 2.6C10.5 20 4 13.5 4 5.5 4 4.1 5.2 3 6.6 3z" fill="currentColor"/></svg>`
@@ -1386,12 +1541,14 @@
   let language = "en";
   let theme = "dark";
   let aboutUnlocked = false;
+  let announcementDismissed = false;
   let lastFocusedEl = null;
   let toastTimer = null;
 
   try {
     language = localStorage.getItem("rihani-language") || "en";
     theme = localStorage.getItem("rihani-theme") || "dark";
+    announcementDismissed = localStorage.getItem("rihani-announcement-dismissed") === "1";
   } catch(e) {}
 
   if (!translations[language]) language = "en";
@@ -1403,16 +1560,6 @@
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
-  }
-
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast(translations[language].copied);
-      return true;
-    } catch(e) {
-      return false;
-    }
   }
 
   function closeMenus() {
@@ -1436,6 +1583,12 @@
   $("langBtn").addEventListener("click", e => { e.stopPropagation(); toggleMenu("lang"); });
   $("themeBtn").addEventListener("click", e => { e.stopPropagation(); toggleMenu("theme"); });
   document.addEventListener("click", () => closeMenus());
+
+  $("closeAnnouncement").addEventListener("click", () => {
+    announcementDismissed = true;
+    try { localStorage.setItem("rihani-announcement-dismissed", "1"); } catch(e) {}
+    $("announcementBar").classList.add("hidden");
+  });
 
   function renderAboutSection() {
     const ab = profile.about[language] || profile.about.en;
@@ -1521,6 +1674,9 @@
     document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
     document.body.classList.toggle("light", theme === "light");
 
+    $("announcementText").textContent = profile.announcement[language] || profile.announcement.en;
+    $("announcementBar").classList.toggle("hidden", announcementDismissed);
+
     $("bio").textContent = profile.bio[language];
     $("langCurrent").textContent = t.language;
     $("themeCurrent").textContent = theme === "dark" ? t.themeDark : t.themeLight;
@@ -1595,7 +1751,7 @@
           });
         } else {
           a.href = item.url;
-          if (!item.url.startsWith("tel:") && !item.url.startsWith("mailto:")) {
+          if (!item.url.startsWith("tel:") && !item.url.startsWith("mailto:") && !item.url.startsWith("#")) {
             a.target = "_blank";
             a.rel = "noopener noreferrer";
           }
@@ -1606,7 +1762,8 @@
         icon.innerHTML = icons[item.icon] || icons.more;
         let iconColor = item.color;
         if (item.icon === "x") iconColor = theme === "dark" ? "#FFFFFF" : "#111111";
-        if (item.icon === "snapchat") iconColor = theme === "dark" ? "#FFFC00" : "#d4a800";
+        if (item.icon === "snapchat") iconColor = theme === "dark" ? "#FFFC00" : "#b88a00";
+        if (item.icon === "code" || item.icon === "more") iconColor = theme === "dark" ? item.color : "#9c6912";
         icon.style.setProperty("--brand", iconColor);
 
         const info = document.createElement("span");
@@ -1641,6 +1798,16 @@
     const t = translations[language];
     $("multiModalTitle").textContent = typeof item.name === "object" ? item.name[language] : item.name;
     $("multiModalDesc").textContent = t.multiDesc;
+
+    const alertEl = $("multiModalAlert");
+    const alertText = item.alert ? (typeof item.alert === "object" ? item.alert[language] : item.alert) : "";
+    if (alertText) {
+      alertEl.textContent = alertText;
+      alertEl.classList.add("show");
+    } else {
+      alertEl.textContent = "";
+      alertEl.classList.remove("show");
+    }
 
     const list = $("subAccountsList");
     list.replaceChildren();
@@ -1749,13 +1916,35 @@
     } catch(e) {
       if (e && e.name === "AbortError") return;
     }
-    const ok = await copyText(window.location.href);
-    if (ok) {
-      const label = $("shareBtn").querySelector("[data-translate='share']");
-      const prev = label.textContent;
-      label.textContent = "✓";
-      setTimeout(() => { label.textContent = prev; }, 1400);
-    }
+    window.open("mailto:?subject=" + encodeURIComponent(shareData.title) + "&body=" + encodeURIComponent(window.location.href), "_blank");
+  });
+
+  $("vcardBtn").addEventListener("click", () => {
+    const vcard = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:Rihani;Zineddine;;;",
+      "FN:Zineddine Rihani (ZINEDDINE)",
+      "TEL;TYPE=CELL:+213795923699",
+      "TEL;TYPE=CELL:+213780551114",
+      "TEL;TYPE=CELL:+213664908192",
+      "EMAIL:zinourihani06@gmail.com",
+      "EMAIL:zineddinerihani06@gmail.com",
+      "EMAIL:mr.rihani.batna@gmail.com",
+      "URL:" + window.location.href,
+      "END:VCARD"
+    ].join("\r\n");
+
+    const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Zineddine-Rihani.vcf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast(translations[language].contactSaved);
   });
 
   function createQR() {
